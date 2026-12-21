@@ -11,6 +11,14 @@ Microsoft Teams via Incoming Webhooks.
 
 ## Installation
 
+```sh
+semrel plugin install @semrel/hook-teams
+```
+
+This installs the binary from the registry and records its checksums in
+`.semrel.lock`. See the [plugin documentation] for configuration, prerequisites,
+and dry-run behavior.
+
 ### Binary
 
 ```bash
@@ -81,3 +89,5 @@ logged to standard error.
 ## License
 
 Apache-2.0
+
+[plugin documentation]: https://www.semrel.io/plugins/hooks/hook-teams/
