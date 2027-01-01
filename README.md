@@ -61,9 +61,10 @@ plugins:
 ## Options
 
 Every option can be set as an entry under `args` in `.semrel.yaml`. semrel
-passes each entry to the plugin as the environment variable shown in the table,
-so you can also set that variable directly (for example in your CI environment)
-instead of using `args`.
+passes the `args` to the plugin in the release context of the gRPC call.
+Alternatively, set the environment variable shown in the table in the
+environment semrel runs in (for example a CI secret). `args` take precedence
+over the environment variable.
 
 | Argument | Environment variable | Required | Description | Default |
 | --- | --- | --- | --- | --- |
@@ -85,6 +86,33 @@ logged to standard error.
 1. In Teams, go to the channel → **...** → **Connectors**
 2. Search for **Incoming Webhook** → Configure
 3. Copy the webhook URL
+
+## Protocol
+
+hook-teams speaks only the semrel gRPC plugin protocol
+([ADR-001](https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-001-grpc-plugin-transport.md),
+hashicorp/go-plugin). It requires semrel 0.33.0 or later. It is a
+`hooks` plugin: semrel calls `OnSuccess` after a successful release; `OnFail`
+is a no-op.
+
+The legacy protocol (release context in `SEMREL_*` environment variables,
+output on stdout, result as exit code) is no longer supported. Running the
+binary directly prints a hint and exits with code 2; `--version` and `--info`
+still work.
+
+## Try it locally
+
+Use `semrel plugin call` to run the plugin like a release would, without
+releasing anything:
+
+```sh
+semrel plugin call @semrel/hook-teams --phase release --version 1.2.3 --dry-run \
+  --arg webhook_url=https://example.webhook.office.com/webhookb2/... --arg title="Shipped"
+```
+
+`--dry-run` prints the payload (with the webhook URL masked) without sending
+it. Add `--json` to print the full gRPC response, including the dry-run
+summary.
 
 ## License
 

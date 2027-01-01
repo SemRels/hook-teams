@@ -51,7 +51,7 @@ func TestRunSuccess(t *testing.T) {
 	}), stdout, stderr)
 
 	require.Equal(t, 0, exitCode)
-	require.Equal(t, "plugin_schema_version=1\n", stderr.String())
+	require.Empty(t, stderr.String())
 	require.True(t, stub.called)
 	require.Equal(t, "v1.2.3", stub.version)
 	require.Equal(t, "- feature", stub.changelog)
@@ -82,7 +82,6 @@ func TestRunDryRun(t *testing.T) {
 	require.False(t, stub.called)
 	require.NotContains(t, stdout.String(), secret)
 	require.NotContains(t, stderr.String(), secret)
-	require.Contains(t, stderr.String(), "plugin_schema_version=1\n")
 	require.Contains(t, stderr.String(), "[dry-run] hook-teams: would send Teams notification for v2.0.0 to https://example.test/webhook/***")
 
 	var payload plugin.TeamsPayload
